@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  php:
+    build: ./php
+    container_name: php-frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./php:/var/www/html
+    depends_on:
+      - python
+
+  python:
+    build: ./python
+    container_name: python-backend
+    ports:
+      - "5000:5000"
